@@ -44,5 +44,10 @@ Plug 'tpope/vim-fugitive'
 Plug 'preservim/tagbar'
 call plug#end()
 
+""" move to last cursor position
+if has("autocmd")
+  au BufReadPost * if line("'\"") > 1 && line("'\"") <= line("$") | exe "normal! g'\"" | endif
+endif
+
 """ tarbar settings
 nmap <F8> :TagbarToggle<CR>
