@@ -115,6 +115,9 @@ setopt share_history
 autoload -Uz compinit
 compinit
 
+# Enable 24-bit truecolor for terminal TUIs over SSH/tmux
+export COLORTERM="${COLORTERM:-truecolor}"
+
 # Plugin Settings
 zstyle ':completion:*' menu select
 prompt_context() {}
